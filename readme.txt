@@ -38,6 +38,9 @@ The manual installation method involves downloading our donation plugin and uplo
 Automatic updates should work like a charm; as always though, ensure you backup your site just in case.
 
 == Changelog ==
+= Unreleased =
+* Fix: Corrected the GA4 session ID sent with donation purchase events when the _ga_<ID> cookie uses the GS2 format, so donations are attributed to the original session's source / medium
+
 = 3.0.1: September 13th, 2023 =
 * Fix: Added a build task for compatibility with the visual form builder
 
