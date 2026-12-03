@@ -33,12 +33,21 @@ class GoogleAnalyticsSession
     {
         $self = new self();
 
-        if (preg_match('/^GS\d+\.\d+\.s(\d+)\$o(\d+)/', $session, $matches)) {
-            $self->gaSessionId = $matches[1];
-            $self->gaSessionNumber = $matches[2];
-        } elseif (preg_match('/^GS\d+\.\d+\.(\d+)\.(\d+)/', $session, $matches)) {
-            $self->gaSessionId = $matches[1];
-            $self->gaSessionNumber = $matches[2];
+        if (!preg_match('/^GS\d+\.\d+\.(.+)$/', $session, $matches)) {
+            return $self;
+        }
+
+        if (false !== strpos($matches[1], '$')) {
+            foreach (explode('$', $matches[1]) as $field) {
+                if (preg_match('/^s(\d+)$/', $field, $fieldMatches)) {
+                    $self->gaSessionId = $fieldMatches[1];
+                } elseif (preg_match('/^o(\d+)$/', $field, $fieldMatches)) {
+                    $self->gaSessionNumber = $fieldMatches[1];
+                }
+            }
+        } elseif (preg_match('/^(\d+)\.(\d+)/', $matches[1], $fieldMatches)) {
+            $self->gaSessionId = $fieldMatches[1];
+            $self->gaSessionNumber = $fieldMatches[2];
         }
 
         return $self;
