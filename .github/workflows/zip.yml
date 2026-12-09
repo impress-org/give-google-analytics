@@ -222,7 +222,7 @@ jobs:
             # the file's name, as the action documents.
             -   uses: actions/upload-artifact@v7
                 id: artifact
-                if: steps.zip.outcome == 'success'
+                if: ${{ !cancelled() && steps.zip.outcome == 'success' }}
                 with:
                   path: ${{ steps.zip.outputs.zip-path }}
                   archive: false
