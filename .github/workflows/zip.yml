@@ -111,8 +111,8 @@ jobs:
                     node-version: '18'
                     cache: npm
 
-            # The PHP the shared workflows build this plugin with, and the platform composer.json sets, so the
-            # vendor directory pup build installs runs on it.
+            # The PHP the shared workflows build this plugin with. composer.json sets platform PHP 7.0, which
+            # PHP 7.4 satisfies, so the vendor directory pup build installs runs on it.
             -   uses: shivammathur/setup-php@v2
                 with:
                     php-version: '7.4'
@@ -143,7 +143,7 @@ jobs:
             # object is missing, so the outcome is the answer.
             -   name: Check whether the bucket already has the zip
                 id: s3_zip_exists
-                if: env.S3_CONFIGURED == 'true' && inputs.production == 'no' && steps.name.outputs.prerelease == 'dev'
+                if: env.S3_CONFIGURED == 'true' && inputs.production == 'no' && steps.name.outputs.prerelease == 'dev' && inputs.sequence == ''
                 continue-on-error: true
                 uses: the-events-calendar/action-s3-utility@2323d7371bb7c2675361dbaa2892127135c87cfb # main, 2025-11-11
                 env:
