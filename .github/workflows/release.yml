@@ -1,13 +1,54 @@
 name: Release to GiveWP.com
 
+# Releases Give Google Analytics in one run: merges the release branch into master and master back into
+# develop, runs the same build and deploy steps as deploy-on-github-release.yml (zip and readme to
+# GiveWP.com, EDD version, translations), publishes the GitHub release for the version at the merged
+# commit with the zip attached, and announces it on Slack. The steps live in the shared release-
+# dashboard-deploy.yml of impress-org/givewp-github-actions, next to the givewp-release.yml that
+# deploy-on-github-release.yml calls.
+#
+# Run it by hand on the release branch (the shared workflow refuses a run started elsewhere):
+#   gh workflow run release.yml --ref release/2.3.8 -f branch=release/2.3.8 -f version=2.3.8
+#
+# The NX1 release dashboard starts it the same way for the deploy step of a release, sending `branch`
+# and `version`. release.yml is the file the dashboard dispatches for that step by default.
+#
+# deploy-on-github-release.yml deploys a release that was published on GitHub's Releases page instead.
+# A release this workflow publishes does not start it: GitHub does not run workflows for events caused
+# by a workflow's own GITHUB_TOKEN, so a release is never deployed twice.
+
 on:
-    release:
-        types: [ released ]
+    workflow_dispatch:
+        inputs:
+            branch:
+                description: 'Release branch to merge, e.g. release/2.3.8'
+                required: true
+                type: string
+            version:
+                description: 'Version being released, e.g. 2.3.8. Becomes the tag and the title of the GitHub release'
+                required: true
+                type: string
+
+# One deploy at a time, shared with deploy-on-github-release.yml: both write the same zip and readme to
+# GiveWP.com, and two releases prepared with the same version would otherwise merge side by side. Run
+# one after the other, the second finds the tag published and the release-merge action refuses it
+# before merging.
+# GitHub keeps one pending run per group and cancels an older pending run when a third arrives;
+# `queue: max` would keep them all, once actionlint accepts the key (rhysd/actionlint#654).
+concurrency:
+    group: deploy-givewp-com
+    cancel-in-progress: false
 
 jobs:
-    build:
-        uses: impress-org/givewp-github-actions/.github/workflows/givewp-release.yml@master
+    deploy:
+        uses: impress-org/givewp-github-actions/.github/workflows/release-dashboard-deploy.yml@master
         with:
             plugin_slug: give-google-analytics
             zip_name: give-google-analytics
+            branch: ${{ inputs.branch }}
+            version: ${{ inputs.version }}
         secrets: inherit
+        permissions:
+            contents: write
+            pull-requests: write
+            repository-projects: write
