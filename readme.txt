@@ -2,8 +2,8 @@
 Contributors: givewp
 Tags: donation analytics, donation, ecommerce, e-commerce, fundraising, fundraiser
 Requires at least: 5.0
-Tested up to: 6.3
-Stable tag: 3.0.1
+Tested up to: 7.2
+Stable tag: 3.0.2
 Requires PHP: 7.0
 Requires Give: 2.23.0
 License: GPLv3
@@ -38,6 +38,10 @@ The manual installation method involves downloading our donation plugin and uplo
 Automatic updates should work like a charm; as always though, ensure you backup your site just in case.
 
 == Changelog ==
+= [3.0.2] 2026-12-10 =
+
+* Fix - Corrected the session ID sent to Google Analytics 4 with donation purchase events when the _ga_ cookie uses the GS2 format, so donations are linked to the visitor's session
+
 = [3.0.1] 2023-09-13 =
 
 * Fix - Added a build task for compatibility with the visual form builder

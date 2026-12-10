@@ -26,7 +26,7 @@ class GoogleAnalyticsSession
      * Supports the GS1 format (GS1.1.<session_id>.<session_number>...) and the GS2 format
      * (GS2.1.s<session_id>$o<session_number>$g...).
      *
-     * @since TBD add support for the GS2 cookie format
+     * @since 3.0.2 add support for the GS2 cookie format
      * @since 2.0.0
      */
     public static function fromDonationMetaDataValue(string $session): self
