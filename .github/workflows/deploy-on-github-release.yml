@@ -1,0 +1,26 @@
+name: Deploy a GitHub release to GiveWP.com
+
+on:
+    release:
+        types: [ released ]
+
+# One deploy at a time, shared with release.yml: both write the same zip and readme to GiveWP.com. A
+# release this workflow deploys was published on GitHub's Releases page; one that release.yml
+# publishes never reaches this workflow, since it is published with a workflow's own token.
+# GitHub keeps one pending run per group and cancels an older pending run when a third arrives;
+# `queue: max` would keep them all, once actionlint accepts the key (rhysd/actionlint#654).
+concurrency:
+    group: deploy-givewp-com
+    cancel-in-progress: false
+
+jobs:
+    build:
+        uses: impress-org/givewp-github-actions/.github/workflows/givewp-release.yml@master
+        with:
+            plugin_slug: give-google-analytics
+            zip_name: give-google-analytics
+        secrets: inherit
+        permissions:
+            contents: write
+            pull-requests: write
+            repository-projects: write

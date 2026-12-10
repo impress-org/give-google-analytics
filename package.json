@@ -24,5 +24,26 @@
         "@wordpress/components": "^25.5.0",
         "@wordpress/i18n": "^4.38.0",
         "ga-gtag": "^1.1.7"
+    },
+    "changelogger": {
+        "versioning": "stellarwp",
+        "changesDir": "changelog",
+        "ordering": [
+            "type",
+            "content"
+        ],
+        "types": {
+            "feature": "Feature",
+            "enhancement": "Enhancement",
+            "tweak": "Tweak",
+            "fix": "Fix",
+            "security": "Security"
+        },
+        "files": [
+            {
+                "path": "readme.txt",
+                "strategy": "stellarwp-readme"
+            }
+        ]
     }
 }

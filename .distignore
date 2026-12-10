@@ -5,6 +5,7 @@
 /.github
 
 /tests
+/changelog
 /node_modules
 /assets/src
 /assets/dist/**/*.map
@@ -13,6 +14,7 @@
 /vendor/**/*.phar
 
 .editorconfig
+.puprc
 composer.json
 composer.lock
 package.json
