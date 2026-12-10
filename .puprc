@@ -1,0 +1,40 @@
+{
+    "zip_name": "give-google-analytics",
+    "build": [
+        "composer install --no-dev --prefer-dist --no-progress --optimize-autoloader",
+        "npm ci --prefer-offline --no-audit --no-fund",
+        "npm run build"
+    ],
+    "build_dev": [
+        "composer install --prefer-dist --no-progress",
+        "npm ci --prefer-offline --no-audit --no-fund",
+        "npm run dev",
+        "npm run dev:form-extension"
+    ],
+    "zip_use_default_ignore": true,
+    "checks": {
+        "tbd": {
+            "dirs": [
+                "."
+            ],
+            "skip_directories": "bin|build|vendor|node_modules|.git|.github|languages|changelog",
+            "skip_files": ".min.css|.min.js|.map.js|.css|.png|.jpg|.jpeg|.svg|.gif|.ico|.md|.txt|.json|.lock|.xml"
+        }
+    },
+    "paths": {
+        "versions": [
+            {
+                "file": "give-google-analytics.php",
+                "regex": "(define\\(\\s*'GIVE_GOOGLE_ANALYTICS_VERSION',\\s*')([^']+)"
+            },
+            {
+                "file": "give-google-analytics.php",
+                "regex": "(Version: +)(.+)"
+            },
+            {
+                "file": "readme.txt",
+                "regex": "(Stable tag: )(.+)"
+            }
+        ]
+    }
+}
