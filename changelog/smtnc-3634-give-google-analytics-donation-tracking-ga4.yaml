@@ -1,0 +1,6 @@
+significance: patch
+type: fix
+entry: Corrected the session ID sent to Google Analytics 4 with donation
+  purchase events when the _ga_ cookie uses the GS2 format, so donations are
+  linked to the visitor's session
+timestamp: 2026-12-10T14:42:35.085Z
